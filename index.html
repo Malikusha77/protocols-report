@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Assignment 5 - Protocols, Network Technologies</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+  line-height: 1.6;
+  color: #222;
+  background:
+    radial-gradient(circle at 10% 0%, #e0f2fe 0%, transparent 35%),
+    radial-gradient(circle at 90% 15%, #fce7f3 0%, transparent 35%),
+    radial-gradient(circle at 50% 100%, #ede9fe 0%, transparent 40%),
+    #f4f6fb;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);
+  color: #fff;
+  padding: 45px 35px;
+  border-radius: 0 0 18px 18px;
+  margin-bottom: 45px;
+  box-shadow: 0 10px 30px rgba(83, 52, 131, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: "";
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(233,69,96,0.45), transparent 70%);
+  border-radius: 50%;
+}
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(56,189,248,0.35), transparent 70%);
+  border-radius: 50%;
+}
+header h1 {
+  margin: 0 0 10px;
+  font-size: 2.1em;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #ffffff, #a5d8ff, #ffc9de);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+header .subtitle {
+  margin: 0;
+  font-size: 1.1em;
+  color: #a9c4e8;
+  position: relative;
+  z-index: 1;
+}
+header .authors {
+  margin-top: 20px;
+  font-size: 1em;
+  color: #e0e8f5;
+  position: relative;
+  z-index: 1;
+}
+header .authors span {
+  display: inline-block;
+  background: linear-gradient(135deg, #e94560, #ff7a9c);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-right: 8px;
+  margin-top: 6px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(233,69,96,0.4);
+}
+header .authors span:nth-child(2) {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  box-shadow: 0 3px 10px rgba(14,165,233,0.4);
+}
+
+/* ---------- HEADINGS ---------- */
+h2 {
+  color: #16213e;
+  margin-top: 55px;
+  font-size: 1.6em;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #dbeafe, #fce7f3, transparent);
+  border-left: 6px solid #e94560;
+  display: block;
+}
+h3 {
+  color: #0f3460;
+  margin-top: 40px;
+  font-size: 1.25em;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #fff, #eef2ff);
+  border-left: 6px solid #0ea5e9;
+}
+
+/* ---------- TABLES ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 22px 0;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 52, 96, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.96em;
+}
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 14px;
+  text-align: left;
+}
+th {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460, #533483);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+tr:hover td { background: #e0f2fe; }
+
+/* OSI level badges */
+.lvl {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: #fff;
+  text-align: center;
+  min-width: 34px;
+}
+.l7 { background: linear-gradient(135deg, #e94560, #ff6b81); }
+.l6 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.l5 { background: linear-gradient(135deg, #10b981, #34d399); }
+.l4 { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+.l3 { background: linear-gradient(135deg, #6366f1, #818cf8); }
+.l2 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.l1 { background: linear-gradient(135deg, #64748b, #94a3b8); }
+
+code {
+  background: #eef2ff;
+  color: #0f3460;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  border: 1px solid #dbeafe;
+}
+
+/* ---------- FIGURES ---------- */
+figure {
+  margin: 22px 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 52, 96, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  border-left: 5px solid #0ea5e9;
+}
+figure:nth-of-type(3n) { border-left-color: #e94560; }
+figure:nth-of-type(3n+1) { border-left-color: #8b5cf6; }
+figure:nth-of-type(3n+2) { border-left-color: #10b981; }
+figure:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 52, 96, 0.2);
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #cfd8e6;
+  border-radius: 8px;
+}
+figcaption {
+  font-size: 0.9em;
+  color: #475569;
+  margin-top: 10px;
+  font-style: italic;
+  padding-left: 4px;
+}
+
+/* ---------- NOTE ---------- */
+.note {
+  background: linear-gradient(135deg, #fff7ed, #ffe4e6);
+  border-left: 6px solid #f97316;
+  padding: 14px 20px;
+  margin: 26px 0;
+  border-radius: 10px;
+  font-size: 0.95em;
+  box-shadow: 0 3px 10px rgba(249,115,22,0.12);
+}
+.note strong { color: #c2410c; }
+
+/* ---------- FOOTER ---------- */
+footer {
+  margin-top: 70px;
+  padding: 28px;
+  text-align: center;
+  background: linear-gradient(135deg, #1a1a2e, #0f3460, #533483);
+  color: #c9d8f0;
+  border-radius: 18px 18px 0 0;
+  font-size: 0.92em;
+  box-shadow: 0 -6px 24px rgba(83,52,131,0.3);
+}
+footer strong { color: #fff; font-size: 1.05em; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Assignment 5 - Protocols, Network Technologies</h1>
+  <p class="subtitle">ISO/OSI Model · Network Traffic Analysis with Wireshark &amp; SCP</p>
+  <div class="authors">
+    <span>Malika Syzdykova</span>
+    <span>Nurbanu Serik</span>
+  </div>
+</header>
+
+<h2>Part 1: Theoretical Part</h2>
+
+<h3>1.1 ISO/OSI Model and Protocol Assignment</h3>
+<p>The ISO/OSI (Open Systems Interconnection) model is a seven-layer reference model describing how data is transmitted between network devices. Each layer performs its own function and interacts only with adjacent layers.</p>
+
+<table>
+  <tr><th>Layer</th><th>Name</th><th>Function</th><th>PDU</th></tr>
+  <tr><td><span class="lvl l7">7</span></td><td>Application</td><td>Network processes for applications</td><td>Data</td></tr>
+  <tr><td><span class="lvl l6">6</span></td><td>Presentation</td><td>Data representation, encryption</td><td>Data</td></tr>
+  <tr><td><span class="lvl l5">5</span></td><td>Session</td><td>Managing connections between nodes</td><td>Data</td></tr>
+  <tr><td><span class="lvl l4">4</span></td><td>Transport</td><td>End-to-end delivery, reliability</td><td>Segment / Datagram</td></tr>
+  <tr><td><span class="lvl l3">3</span></td><td>Network</td><td>Routing, logical addressing</td><td>Packet</td></tr>
+  <tr><td><span class="lvl l2">2</span></td><td>Data Link</td><td>Physical (MAC) addressing, frames</td><td>Frame</td></tr>
+  <tr><td><span class="lvl l1">1</span></td><td>Physical</td><td>Medium, signals, bits</td><td>Bit</td></tr>
+</table>
+
+<h3>1.2 Protocol Assignment to ISO/OSI Layers</h3>
+<table>
+  <tr><th>Layer</th><th>Protocols</th></tr>
+  <tr><td><span class="lvl l7">7</span> Application</td><td>DHCP, DNS, FTP, HTTP, MIME, NNTP, SIP, Telnet</td></tr>
+  <tr><td><span class="lvl l6">6</span> Presentation</td><td>SSL, TLS, MIME (partially)</td></tr>
+  <tr><td><span class="lvl l5">5</span> Session</td><td>NetBIOS, RTP, SIP (partially), L2TP (partially)</td></tr>
+  <tr><td><span class="lvl l4">4</span> Transport</td><td>TCP, UDP, RTP</td></tr>
+  <tr><td><span class="lvl l3">3</span> Network</td><td>IPv4, IPv6, ICMP, IGMP, ARP (partially)</td></tr>
+  <tr><td><span class="lvl l2">2</span> Data Link</td><td>ARP, IEEE 802.11, IEEE 1394, L2TP (partially), SLIP</td></tr>
+  <tr><td><span class="lvl l1">1</span> Physical</td><td>RS-232, RS-449, USB, Bluetooth, IEEE 802.11 (physical)</td></tr>
+</table>
+
+<div class="note">
+<strong>Note:</strong> some protocols span multiple layers. ARP operates between L2 and L3; SSL/TLS between L4 and L6/L7; L2TP between L2 and L5; MIME can belong to L6 and L7; RTP to L4/L5.
+</div>
+
+<h2>Part 2: Practical Part</h2>
+
+<h3>2.1 Ping google.com</h3>
+<p>Command: <code>ping google.com</code></p>
+<p>Traffic captured with Wireshark. Identified protocols:</p>
+<table>
+  <tr><th>Protocol</th><th>OSI Layer</th><th>Purpose</th></tr>
+  <tr><td>DNS</td><td><span class="lvl l7">7</span> Application</td><td>Resolving google.com to an IP address</td></tr>
+  <tr><td>ICMP</td><td><span class="lvl l3">3</span> Network</td><td>Ping requests and replies (Echo request/reply)</td></tr>
+  <tr><td>IPv4</td><td><span class="lvl l3">3</span> Network</td><td>Packet addressing and routing</td></tr>
+  <tr><td>Ethernet</td><td><span class="lvl l2">2</span> Data Link</td><td>Frames in the local network</td></tr>
+  <tr><td>ARP</td><td><span class="lvl l2">2</span>/<span class="lvl l3">3</span></td><td>Determining the gateway MAC address</td></tr>
+</table>
+
+<figure>
+  <img src="https://i.postimg.cc/QtYtFkC7/3.png" alt="Terminal ping google.com">
+  <figcaption>Terminal: result of ping google.com (17 packets transmitted, 0% packet loss)</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/R0RqBzzG/2.png" alt="Wireshark DNS">
+  <figcaption>Wireshark: DNS queries when resolving google.com</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/kMh6G9tg/1.png" alt="Wireshark ICMP">
+  <figcaption>Wireshark: ICMP Echo request/reply (filter icmp)</figcaption>
+</figure>
+
+<h3>2.2 SCP to studife.it.p.lodz.pl</h3>
+<p>Upload command: <code>scp picture.jpg ife26_31@studife.it.p.lodz.pl:~/</code></p>
+<p>The file was uploaded successfully (100%). Identified protocols:</p>
+<table>
+  <tr><th>Protocol</th><th>OSI Layer</th><th>Purpose</th></tr>
+  <tr><td>SCP (over SSH)</td><td><span class="lvl l7">7</span> Application</td><td>File transfer</td></tr>
+  <tr><td>SSH</td><td><span class="lvl l7">7</span> Application</td><td>Authentication and encryption</td></tr>
+  <tr><td>TCP</td><td><span class="lvl l4">4</span> Transport</td><td>Reliable data delivery</td></tr>
+  <tr><td>IPv4</td><td><span class="lvl l3">3</span> Network</td><td>Routing</td></tr>
+  <tr><td>Ethernet</td><td><span class="lvl l2">2</span> Data Link</td><td>Frames</td></tr>
+  <tr><td>DNS</td><td><span class="lvl l7">7</span> Application</td><td>Resolving the server name</td></tr>
+</table>
+
+<figure>
+  <img src="https://i.postimg.cc/L5qsLYZM/4.png" alt="Terminal scp">
+  <figcaption>Terminal: SCP upload of picture.jpg to the server (100% 75KB)</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/90vQpmGT/5.png" alt="Wireshark SSH">
+  <figcaption>Wireshark: SSHv2 packets (Key Exchange, Encrypted packet) during SCP</figcaption>
+</figure>
+
+<h3>2.3 it.p.lodz.pl</h3>
+<p>Opening <code>https://it.p.lodz.pl</code> in a browser while capturing traffic.</p>
+<table>
+  <tr><th>Protocol</th><th>OSI Layer</th><th>Purpose</th></tr>
+  <tr><td>DNS</td><td><span class="lvl l7">7</span> Application</td><td>Resolving it.p.lodz.pl</td></tr>
+  <tr><td>HTTP/HTTPS</td><td><span class="lvl l7">7</span> Application</td><td>Web page request</td></tr>
+  <tr><td>TLS</td><td><span class="lvl l6">6</span> Presentation</td><td>HTTPS encryption</td></tr>
+  <tr><td>TCP</td><td><span class="lvl l4">4</span> Transport</td><td>Connection establishment and delivery</td></tr>
+  <tr><td>IPv4</td><td><span class="lvl l3">3</span> Network</td><td>Addressing</td></tr>
+  <tr><td>Ethernet</td><td><span class="lvl l2">2</span> Data Link</td><td>Frames</td></tr>
+  <tr><td>ARP</td><td><span class="lvl l2">2</span>/<span class="lvl l3">3</span></td><td>Determining the gateway MAC address</td></tr>
+</table>
+
+<figure>
+  <img src="https://i.postimg.cc/DwQwrKmm/6.png" alt="Wireshark DNS it.p.lodz.pl">
+  <figcaption>Wireshark: DNS query and response for it.p.lodz.pl</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/d13Qck6D/7.png" alt="Wireshark TLS it.p.lodz.pl">
+  <figcaption>Wireshark: TLS Client Hello (SNI=it.p.lodz.pl) and subsequent TLS packets</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/fknMdHNk/8.png" alt="Browser it.p.lodz.pl">
+  <figcaption>Browser: it.p.lodz.pl page opened</figcaption>
+</figure>
+
+<h3>2.4 studife.it.p.lodz.pl</h3>
+<p>Opening <code>https://studife.it.p.lodz.pl</code> in a browser while capturing traffic.</p>
+<table>
+  <tr><th>Protocol</th><th>OSI Layer</th><th>Purpose</th></tr>
+  <tr><td>DNS</td><td><span class="lvl l7">7</span> Application</td><td>Resolving studife.it.p.lodz.pl</td></tr>
+  <tr><td>HTTP/HTTPS</td><td><span class="lvl l7">7</span> Application</td><td>Web traffic</td></tr>
+  <tr><td>TLS</td><td><span class="lvl l6">6</span> Presentation</td><td>Encryption</td></tr>
+  <tr><td>TCP</td><td><span class="lvl l4">4</span> Transport</td><td>Delivery</td></tr>
+  <tr><td>IPv4</td><td><span class="lvl l3">3</span> Network</td><td>Addressing</td></tr>
+  <tr><td>Ethernet</td><td><span class="lvl l2">2</span> Data Link</td><td>Frames</td></tr>
+  <tr><td>ARP</td><td><span class="lvl l2">2</span>/<span class="lvl l3">3</span></td><td>Determining the gateway MAC address</td></tr>
+</table>
+
+<figure>
+  <img src="https://i.postimg.cc/J7yJbG8R/9.png" alt="Wireshark DNS studife">
+  <figcaption>Wireshark: DNS query A studife.it.p.lodz.pl and response</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/fRs9nC9L/11.png" alt="Wireshark TLS studife">
+  <figcaption>Wireshark: TLS Client Hello (SNI=studife.it.p.lodz.pl)</figcaption>
+</figure>
+
+<figure>
+  <img src="https://i.postimg.cc/yYcZbtWy/10.png" alt="Browser studife">
+  <figcaption>Browser: studife.it.p.lodz.pl page opened</figcaption>
+</figure>
+
+<footer>
+  <strong>Assignment 5 - Protocols, Network Technologies</strong><br>
+  Malika Syzdykova · Nurbanu Serik<br>
+  Politechnika Łódzka
+</footer>
+
+</body>
+</html>
